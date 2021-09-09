@@ -41,4 +41,4 @@ for (let i = 0; i < kinetics.length; i++) {
 }
 ```
 
-Query iteration leaks the implementation details of archetype storage. This is by design. You can write your own helpers to improve the ergonomics of iteration, but this may degrade performance, particularly when iterating archetypes containing [./components#binary](binary components).
+Query iteration leaks the implementation details of archetype storage. This is by design. You can write your own helpers to improve the ergonomics of iteration, but this may degrade performance, particularly when iterating archetypes containing [binary components](./components#binary).
