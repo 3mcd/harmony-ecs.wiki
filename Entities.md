@@ -25,7 +25,7 @@ To destroy an entity, call `destroyEntity` with an entity pointer:
 destroyEntity(entity)
 ```
 
-## Setting and Un-setting Components
+## Adding and Removing Components
 
 A component can be assigned to an entity using `set`:
 
