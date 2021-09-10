@@ -10,7 +10,7 @@ An entity is created using the `makeEntity` function, which requires a world and
 const entity = makeEntity(world, [Health])
 ```
 
-The variable `entity` in the above example holds an integer value that references a row of components in a table. Component data will automatically be created for the entity using the provided type.
+The variable `entity` in the above example holds an integer value that references a row of components in an archetype table. Component data will automatically be created for the entity using the provided type.
 
 Initial values for component data can be provided using a third argument to `makeEntity`:
 
