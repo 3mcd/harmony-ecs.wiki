@@ -15,7 +15,7 @@ const entity = makeEntity(world, Kinetic)
 
 Although dynamic queries update automatically, the number of dynamic queries in your program will not affect performance much thanks to optimizations within the archetype graph.
 
-Static queries do not update when new archetypes are inserted. They are still fairly fast. If you prefer fewer side effects in your application, static queries provide a more functional-programming-friendly approach to querying.
+Static queries do not update when new archetypes are inserted. They are still fairly fast. If you prefer fewer side effects in your program, static queries provide a more functional programming-friendly approach to querying.
 
 `makeStaticQuery` returns a static query:
 
@@ -41,4 +41,4 @@ for (let i = 0; i < kinetics.length; i++) {
 }
 ```
 
-Query iteration leaks the implementation details of archetype storage. This is by design. You can write your own helpers to improve the ergonomics of iteration, but this may degrade performance, particularly when iterating archetypes containing [binary components](./components#binary-components).
+This style of iteration leaks the implementation details of archetype storage. You can write your own helpers to improve the ergonomics of iteration, but this may degrade performance, particularly when iterating archetypes containing [binary components](./components#binary-components).
