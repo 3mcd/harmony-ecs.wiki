@@ -2,17 +2,19 @@ Welcome to the harmony-ecs wiki!
 
 Harmony is a small, archetypal ECS focused on performance and compatibility. Harmony aims to be one of the fastest pure-JavaScript ECS implementations with support for multiple component storage types.
 
-## Getting Started
+## Installation
 
-Let's get started with Harmony by building a small "game" with pseudo-code where two turrets shoot projectiles at each other.
-
-First, install Harmony with your package manager of choice.
+Install Harmony with your JavaScript package manager of choice.
 
 ```sh
 npm i harmony-ecs
 ```
 
-Then, make a world, and specify the number of entities which might exist in that world.
+## Getting Started
+
+Let's get started with Harmony by building a small "game" with pseudo-code where two turrets shoot projectiles at each other.
+
+Make a world, and specify the number of entities which might exist in that world.
 
 ```ts
 import { makeWorld } from "harmony-ecs"
