@@ -5,10 +5,12 @@ A component is data associated with an entity, differentiated by its **schema**,
 A schema is defined using Harmony's `createSchema` function:
 
 ```ts
-const Health = createSchema(formats.float64)
+const Health = createSchema(world, formats.float64)
 ```
 
-Harmony exports a `formats` object which contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, etc.
+`createSchema` returns an integer, the id of the newly created schema.
+
+Harmony exports a `formats` object that contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, that are used to define the shape of schemas, the process of which is discussed below.
 
 ## Native Components
 
