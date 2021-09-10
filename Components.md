@@ -34,6 +34,65 @@ const Attributes = makeSchema(world, {
 })
 ```
 
-A component can be added to or removed from an entity using [`set` and `unset`](./entities#adding-and-removing-components), respectively. Components are then modified using [queries](./queries).
+A component can be added to, or removed from, an entity using [`set` and `unset`](./entities#adding-and-removing-components), respectively. Components are queried and mutated using [queries](./queries).
 
 ## Binary Components
+
+Binary components are specialized components stored in a **struct-of-arrays** architecture. An instance of a native `Attributes` component would look something like the following:
+
+```ts
+{
+  strength: 18,
+  dexterity: 14,
+}
+```
+
+This object is stored in an array, where the value of each index of the array corresponds to the component of a unique entity:
+
+```ts
+[{ strength }, { strength }, { strength }]
+```
+
+A struct-of-arrays architecture looks like the following, where the values of each component property exist in their own array:
+
+```ts
+{
+  strength: [18, 8, 8],
+  dexterity: [14, 18, 8],
+  // ...
+}
+```
+
+Like with the array of objects, the index of each array of numbers corresponds to a unique entity.
+
+In Harmony, each array that constitutes a binary component is a [`TypedArray`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) – an array-like view, or proxy, to a binary data buffer called an ArrayBuffer. ArrayBuffers are very fast to read and write. They can be iterated, mutated, and serialized performantly relative to objects. However, they have many rules and drawbacks (that will not be discussed here) when compared to built-in arrays.
+
+A binary component is defined using the `makeBinarySchema` function. This function follows similar rules to native schema, although it does not support nested objects (yet):
+
+```ts
+const Attributes = makeBinarySchema(world, {
+  strength: formats.float64,
+})
+```
+
+A single-array storage can also be defined binary component, almost identical to the original `Health` example above:
+
+```ts
+const Health = makeBinarySchema(world, formats.float64)
+```
+
+### Querying Binary Components
+
+Binary components are queried the same way as native components. However, due to the difference in storage, component values per-entity are read and modified a bit differently.
+
+Reading and updating the value of a binary component for an entity inverts the accessor. Instead of reading the property intuitively (as with with native components):
+
+```ts
+attrs[i].strength++
+```
+
+One would need to access the property of interest first, and then access the index of the target entity:
+
+```ts
+attrs.strength[i]++
+```
