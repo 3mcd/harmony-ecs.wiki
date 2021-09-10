@@ -64,11 +64,12 @@ const turrets = makeQuery(world, Turret)
 const bullets = makeQuery(world, Bullet)
 ```
 
-Write some logic!
+Write some (incomplete) logic!
 
 ```ts
 import { makeEntity } from "harmony-ecs"
 
+// fire turrets
 for (let i = 0; i < turrets.length; i++) {
   const [entities, [t, a, g]] = turrets[i]
   for (let j = 0; j < entities.length; j++) {
@@ -76,6 +77,7 @@ for (let i = 0; i < turrets.length; i++) {
   }
 }
 
+// move projectiles
 for (let i = 0; i < bullets.length; i++) {
   const [e, [t, , , v]] = bullets[i]
   for (let j = 0; j < e.length; j++) {
@@ -83,7 +85,7 @@ for (let i = 0; i < bullets.length; i++) {
   }
 }
 
-// iterate each bullet
+// apply bullet damage
 for (let i = 0; i < bullets.length; i++) {
   const [be, [bt, ba, bp]] = bullets[i]
   for (let j = 0; j < be.length; j++) {
