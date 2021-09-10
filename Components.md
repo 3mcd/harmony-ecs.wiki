@@ -1,4 +1,4 @@
-A component is data associated with an entity, differentiated by its **schema**, a uniquely identifiable template. Or, more specifically, that schema's integer id.
+A component is data associated with an entity, differentiated by its **schema**, a template. Or, more specifically, that template's integer id.
 
 ## Schema
 
