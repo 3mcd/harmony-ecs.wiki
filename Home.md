@@ -43,14 +43,10 @@ const Turret = [Transform, Allegiance, Gunner, Health] as const
 const Bullet = [Transform, Allegiance, Projectile, Velocity] as const
 
 makeEntity(world, Turret, [
-  // transform
-  { position: { x: -10, y: 0 }, rotation: Math.PI * 2 },
-  // allegiance
-  1,
-  // gunner
-  { fireRate: 1, lastFire: 0, power: 10 },
-  // health
-  100,
+  { position: { x: -10, y: 0 }, rotation: Math.PI * 2 }, // Transform
+  1, // Allegiance
+  { fireRate: 1, lastFire: 0, power: 10 }, // Gunner 
+  100, // Health
 ])
 makeEntity(world, Turret, [...])
 ```
