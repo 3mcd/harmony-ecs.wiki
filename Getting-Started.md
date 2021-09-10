@@ -1,10 +1,12 @@
+Let's get started with Harmony by building a pseudo-game where two turrets shoot projectiles at eachother.
+
 First, install Harmony with your package manager of choice.
 
 ```sh
 npm i harmony-ecs
 ```
 
-Then, make a world, and specify the number of entities in that world.
+Then, make a world, and specify the number of entities which might exist in that world.
 
 ```ts
 import { makeWorld } from "harmony-ecs"
@@ -12,7 +14,7 @@ import { makeWorld } from "harmony-ecs"
 const world = makeWorld(1_000_000)
 ```
 
-Define the types of data an entity might have in your world.
+Define the types of data an entity might have in your game.
 
 ```ts
 import { makeSchema, formats } from "harmony-ecs"
@@ -61,27 +63,35 @@ Write some logic!
 ```ts
 import { makeEntity } from "harmony-ecs"
 
-// at an interval, probably
 for (let i = 0; i < turrets.length; i++) {
-  const [entities, [transform, allegiance, gunner]] = turrets[i]
+  const [entities, [t, a, g]] = turrets[i]
   for (let j = 0; j < entities.length; j++) {
-    const g = gunner[j]
-    const a = allegiance[j]
-    const now = performance.now()
-    if (now - g.lastFire > g.fireRate) {
-      g.lastFire = now
-      makeEntity(Bullet, [...])
-    }
+    fire(world, t[j], a[j], g[j])
   }
 }
 
 for (let i = 0; i < bullets.length; i++) {
-  const [bulletEntities, [transform,, projectile, allegiance]] = bullets[i]
-  for (let j = 0; j < bulletEntities.length; j++) {
-    const t = transform[j]
+  const [e, [t, , , v]] = bullets[i]
+  for (let j = 0; j < e.length; j++) {
+    move(t[j], v[j])
+  }
+}
+
+// iterate each bullet
+for (let i = 0; i < bullets.length; i++) {
+  const [be, [bt, ba, bp]] = bullets[i]
+  for (let j = 0; j < be.length; j++) {
+    // iterate each turret
     for (let k = 0; k < turrets.length; k++) {
-      const [turretEntities, [h, g, t, a]] = turrets[k
+      const [te, [tt, ta, , th]] = turrets[k]
+      for (let l = 0; l < te.length; l++) {
+        // check for un-allied turret-bullet collision
+        if (ta[l] !== ba[j] && intersects(tt[l], bt[j])) {
+          applyProjectile(world, bp[j], th[l], be[j], te[l])
+        }
+      }
     }
   }
 }
+
 ```
