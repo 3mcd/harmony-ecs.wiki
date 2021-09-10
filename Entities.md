@@ -24,3 +24,17 @@ To destroy an entity, call `destroyEntity` with an entity pointer:
 ```ts
 destroyEntity(entity)
 ```
+
+## Setting and Un-setting Components
+
+A component can be assigned to an entity using `set`:
+
+```ts
+set(world, entity, Faction, 15)
+```
+
+A component can be removed from an entity using `unset`:
+
+```ts
+unset(world, entity, Faction)
+```
