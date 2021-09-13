@@ -38,3 +38,63 @@ A component can be removed from an entity using `unset`:
 ```ts
 unset(world, entity, Faction)
 ```
+
+## Common Pitfalls
+
+Removing a component from an entity is conceptually similar to splicing an element out of an array. This can lead to familiar pitfalls while iterating.
+
+Take the following example, where the programmer's intent was to splice every element from an array of numbers:
+
+```ts
+const arr = [1, 2, 3]
+for (let i = 0; i < arr.length; i++) {
+  arr.splice(i, 1)
+}
+```
+
+Index 1 is skipped after the first iteration, leaving the final state of the array as `[2]`. A simple way to resolve this bug is to move backwards through the array (of course `.pop()` would be more efficient here):
+
+```ts
+const arr = [1, 2, 3]
+for (let i = arr.length - 1; i >= 0; i--) {
+  arr.splice(i, 1)
+}
+```
+
+This strategy also works when removing components inside of a query loop:
+
+```ts
+for (let i = 0; i < query.length; i++) {
+  const [e] = query[i]
+  for (let j = e.length - 1; j >= 0; j--) {
+    if (logic) unset(e[j], Faction)
+  }
+}
+```
+
+### Entity Manager
+
+The problem explained above isn't too difficult to understand but it remains unintuitive. Most ECS have some way to defer an update until the next loop to avoid similar problems when adding and removing components. Harmony is no exception, and handles this with **entity managers**.
+
+An entity manager is created using the `makeEntityManager` function:
+
+```ts
+const manager = makeEntityManager()
+```
+
+Deferred operations (like adding/removing components) may be stored inside of an entity manager, then applied to a world later.
+
+`deferSet` and `deferUnset` will store an add and remove operation in the entity manager, respectively:
+
+```ts
+deferSet(manager, entity, Faction)
+deferUnset(manager, entity, Faction)
+```
+
+Accumulated operations are then applied to a world using `applyDeferredOps`:
+
+```ts
+applyDeferredOps(world, manager)
+```
+
+You'll generally want to call this function at the beginning (or end) of each game tick. Applied operations are automatically cleared from the entity manager.
