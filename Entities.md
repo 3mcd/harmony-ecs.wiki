@@ -74,7 +74,7 @@ for (let i = 0; i < query.length; i++) {
 
 ### Entity Manager
 
-The problem explained above isn't too difficult to understand but it remains unintuitive. Most ECS have some way to defer an update until the next loop to avoid similar problems when adding and removing components. Harmony is no exception, and handles this with **entity managers**.
+The problem explained above is easy to understand but requires an unintuitive workaround. Most ECS have some way to defer an update until the next loop to avoid similar problems when adding and removing components. Harmony is no exception, and handles this with **entity managers**.
 
 An entity manager is created using the `makeEntityManager` function:
 
