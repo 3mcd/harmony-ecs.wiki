@@ -41,7 +41,7 @@ unset(world, entity, Faction)
 
 ## Common Pitfalls
 
-Removing a component from an entity is conceptually similar to splicing an element out of an array. This can lead to familiar pitfalls while iterating.
+Changing the components of an entity is conceptually similar to splicing an element out of an array. This can lead to familiar pitfalls while iterating.
 
 Take the following example, where the programmer's intent was to splice every element from an array of numbers:
 
