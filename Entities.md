@@ -61,7 +61,7 @@ for (let i = arr.length - 1; i >= 0; i--) {
 }
 ```
 
-This strategy also works when removing components inside of a query loop:
+This strategy also works when modifying an entity's components inside of a query loop:
 
 ```ts
 for (let i = 0; i < query.length; i++) {
