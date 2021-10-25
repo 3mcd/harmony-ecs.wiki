@@ -12,7 +12,9 @@ const Health = Schema.make(world, formats.float64)
 
 `Schema.make` returns an integer, the id of the newly created template.
 
-Harmony exports a `formats` object that contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, that are used to define the shape of schemas, the process of which is discussed below.
+Harmony exports a `formats` object that contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, that are used to define the shape of schemas.
+
+There are two types of schema: *native* and *binary*.
 
 ## Native Components
 
