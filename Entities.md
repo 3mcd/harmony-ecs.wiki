@@ -4,46 +4,58 @@ The component makeup of an entity is called its **type**. A type is an array of 
 
 ## Creating and Destroying Entities
 
-An entity is created using the `makeEntity` function, which requires a world and a type:
+An entity is created using the `Entity.make` function, which requires a world and a type:
 
 ```ts
-const entity = makeEntity(world, [Health])
+import { Entity } from "harmony-ecs"
+
+const entity = Entity.make(world, [Health])
 ```
 
 The variable `entity` in the above example holds an integer value that references a row of components in an archetype table. Component data will automatically be created for the entity using the provided type.
 
-Initial values for component data can be provided using a third argument to `makeEntity`:
+Initial values for component data can be provided using a third argument to `Entity.make`:
 
 ```ts
-makeEntity(world, [Health], 100)
-makeEntity(world, [Position, Velocity], [{ x: 0, y: 0 }, { x: 0, y: 0 }])
+Entity.make(world, [Health], 100)
+Entity.make(world, [Position, Velocity], [{ x: 0, y: 0 }, { x: 0, y: 0 }])
 ```
 
-To destroy an entity, call `destroyEntity` with an entity pointer:
+To destroy an entity, call `Entity.delete` with an entity pointer:
 
 ```ts
-destroyEntity(entity)
+Entity.delete(world, entity)
 ```
+
+Conceptually, using `Entity.delete` to destroy an entity is identical to removing of that entity's components. The entity will still technically exist in the world, albeit with no component data.
 
 ## Adding and Removing Components
 
-A component can be assigned to an entity using `set`:
+One or more components can be added to an entity using `Entity.set`:
 
 ```ts
-set(world, entity, Faction, 15)
+Entity.set(world, entity, [Faction], [15])
 ```
 
-A component can be removed from an entity using `unset`:
+Components can be removed from an entity using `Entity.unset`:
 
 ```ts
-unset(world, entity, Faction)
+Entity.unset(world, entity, [Faction])
+```
+
+## Checking Components
+
+You can do a quick check to see if an entity has one or more components with `Entity.has`:
+
+```ts
+Entity.has(world, entity, [Faction, Treasury])
 ```
 
 ## Common Pitfalls
 
 Changing the components of an entity is conceptually similar to splicing an element out of an array. This can lead to familiar pitfalls while iterating.
 
-Take the following example, where the programmer's intent was to splice every element from an array of numbers:
+Take the following example, where the author's intent was to splice every element from an array of numbers:
 
 ```ts
 const arr = [1, 2, 3]
@@ -67,34 +79,34 @@ This strategy also works when modifying an entity's components inside of a query
 for (let i = 0; i < query.length; i++) {
   const [e] = query[i]
   for (let j = e.length - 1; j >= 0; j--) {
-    if (logic) unset(e[j], Faction)
+    if (logic) Entity.unset(world, e[j], [Faction])
   }
 }
 ```
 
 ### Entity Manager
 
-The problem explained above is easy to understand yet requires an unintuitive workaround. Most ECS have some way to defer an update until the next loop to avoid similar problems when adding and removing components. Harmony is no exception, and handles this with **entity managers**.
+Most ECS have some way to defer an update until the next loop to avoid problems when adding and removing components. Harmony is no exception, and handles this with a **cache**.
 
-An entity manager is created using the `makeEntityManager` function:
+A cache is created using the `Cache.make` function:
 
 ```ts
-const manager = makeEntityManager()
+const cache = Cache.make()
 ```
 
-Deferred operations (like adding/removing components) may be stored inside of an entity manager, then applied to a world later.
+Deferred operations (like adding/removing components) are stored inside of a cache to be applied to a world at a later time.
 
-`deferSet` and `deferUnset` will store an add and remove operation in the entity manager, respectively:
+`Cache.set` and `Cache.unset` will store an add and remove operation in the entity manager, respectively:
 
 ```ts
-deferSet(manager, entity, Faction)
-deferUnset(manager, entity, Faction)
+Cache.set(cache, entity, [Faction])
+Cache.unset(cache, entity, [Faction])
 ```
 
-Accumulated operations are then applied to a world using `applyDeferredOps`:
+Accumulated operations are then applied to a world using `Cache.apply`:
 
 ```ts
-applyDeferredOps(world, manager)
+Cache.apply(world, manager)
 ```
 
 You'll generally want to call this function at the beginning (or end) of each game tick. Applied operations are automatically cleared from the entity manager.
