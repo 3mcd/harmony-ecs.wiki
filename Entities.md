@@ -84,7 +84,7 @@ for (let i = 0; i < query.length; i++) {
 }
 ```
 
-### Entity Manager
+### Cache
 
 Most ECS have some way to defer an update until the next loop to avoid problems when adding and removing components. Harmony is no exception, and handles this with a **cache**.
 
@@ -109,4 +109,10 @@ Accumulated operations are then applied to a world using `Cache.apply`:
 Cache.apply(world, manager)
 ```
 
-You'll generally want to call this function at the beginning (or end) of each game tick. Applied operations are automatically cleared from the entity manager.
+You'll generally want to call this function at the beginning (or end) of each game tick.
+
+Applied operations are not automatically cleared from the cache. A cache can be cleared using `Cache.clear`:
+
+```ts
+Cache.clear(cache)
+```
