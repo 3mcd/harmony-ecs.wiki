@@ -2,13 +2,15 @@ A component is data associated with an entity, differentiated by its **schema**,
 
 ## Schema
 
-A schema is defined using Harmony's `makeSchema` function:
+A schema is defined using Harmony's `Schema.make` function:
 
 ```ts
-const Health = makeSchema(world, formats.float64)
+import { Schema } from "harmony-ecs"
+
+const Health = Schema.make(world, formats.float64)
 ```
 
-`makeSchema` returns an integer, the id of the newly created template.
+`Schema.make` returns an integer, the id of the newly created template.
 
 Harmony exports a `formats` object that contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, that are used to define the shape of schemas, the process of which is discussed below.
 
@@ -20,10 +22,10 @@ Native components store plain built-in JavaScript values. This currently include
 
 We have already defined a number component in the `Health` component example above. Any of Harmony's numeric formats (uint, int, float) do not matter here: the component is simply stored in an array of built-in, IEEE 754 numbers.
 
-Native object components are created by providing an object to `makeSchema`, where each key is a fixed property name, and its value is either a format or a nested object conforming to the same rules:
+Native object components are created by providing an object to `Schema.make`, where each key is a fixed property name, and its value is either a format or a nested object conforming to the same rules:
 
 ```ts
-const Attributes = makeSchema(world, {
+const Attributes = Schema.make(world, {
   strength: formats.uint8,
   dexterity: formats.uint8,
   // ...
@@ -67,10 +69,10 @@ Like with the array of objects, the index of each array of numbers corresponds t
 
 In Harmony, each array that constitutes a binary component is a [`TypedArray`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) – an array-like view, or proxy, to a binary data buffer called an ArrayBuffer. ArrayBuffers are very fast to read and write. They can be iterated, mutated, and serialized performantly relative to objects. However, they have many rules and drawbacks (that will not be discussed here) when compared to built-in arrays.
 
-A binary component is defined using the `makeBinarySchema` function. This function follows similar rules to native schema, although it does not support nested objects (yet):
+A binary component is defined using the `Schema.makeBinary` function. This function follows similar rules to native schema, although it does not support nested objects (yet):
 
 ```ts
-const Attributes = makeBinarySchema(world, {
+const Attributes = Schema.makeBinary(world, {
   strength: formats.float64,
 })
 ```
@@ -78,7 +80,7 @@ const Attributes = makeBinarySchema(world, {
 A single-array storage can also be defined binary component, almost identical to the original `Health` example above:
 
 ```ts
-const Health = makeBinarySchema(world, formats.float64)
+const Health = Schema.makeBinary(world, formats.float64)
 ```
 
 ### Querying Binary Components
