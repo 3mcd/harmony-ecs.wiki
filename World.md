@@ -9,7 +9,7 @@ import { World } from "harmony-ecs"
 const world = World.make(1_000_000)
 ```
 
-The Harmony API is primarily a collection of objects comprised of functions. Most of these functions accept a world as the first parameter and modify it in some way. Some examples include:
+The Harmony API is primarily a collection of objects comprised of functions. Most of these functions accept a world as the first parameter:
 
 ```ts
 import { Schema, Entity, Query, formats } from "harmony-ecs"
