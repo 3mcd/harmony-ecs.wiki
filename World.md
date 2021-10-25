@@ -14,10 +14,10 @@ The Harmony API is primarily a collection of objects comprised of functions. Mos
 ```ts
 import { Schema, Entity, Query, formats } from "harmony-ecs"
 
-const Position = Schema.make(world, { x: formats.float64, y: formats.float64 })
-const Type = [Position] as const
-Entity.make(world, Type)
-Query.make(world, Type)
+const Health = Schema.make(world, formats.uint32)
+const Healthy = [Health] as const
+Entity.make(world, Healthy)
+Query.make(world, Healthy)
 // etc
 ```
 
