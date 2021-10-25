@@ -14,7 +14,7 @@ const Health = Schema.make(world, formats.float64)
 
 Harmony exports a `formats` object that contains multiple numeric types, e.g. `uint8`, `int16`, `float64`, that are used to define the shape of schemas.
 
-There are two types of schema: *native* and *binary*.
+There are two types of component schemas: **native** and **binary**.
 
 ## Native Components
 
