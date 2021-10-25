@@ -38,7 +38,7 @@ const Attributes = Schema.make(world, {
 })
 ```
 
-A component can be added to, or removed from, an entity using [`set` and `unset`](./entities#adding-and-removing-components), respectively. Components are queried and mutated using [queries](./queries).
+A component can be added to, or removed from, an entity using [`Entity.set` and `Entity.unset`](./entities#adding-and-removing-components), respectively. Components are queried and mutated using [queries](./queries).
 
 ## Binary Components
 
