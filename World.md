@@ -1,4 +1,4 @@
-A **world** is the root object in Harmony. Worlds manage [schema](https://github.com/3mcd/harmony-ecs/wiki/Components#schema), as well as [entities](https://github.com/3mcd/harmony-ecs/wiki/Entities) and their [components](https://github.com/3mcd/harmony-ecs/wiki/Components#native-components).
+A **world** is the root object in Harmony. Worlds manage [schemas](https://github.com/3mcd/harmony-ecs/wiki/Components#schema), [entities](https://github.com/3mcd/harmony-ecs/wiki/Entities) and their [components](https://github.com/3mcd/harmony-ecs/wiki/Components#native-components).
 
 A world is created with `World.make`. This function requires a single parameter which configures the default number of entities in your ECS.
 
