@@ -24,7 +24,7 @@ Native components store plain built-in JavaScript values. This currently include
 
 We have already defined a number component in the `Health` component example above. Any of Harmony's numeric formats (uint, int, float) do not matter here: the component is simply stored in an array of built-in, IEEE 754 numbers.
 
-Native object components are created by providing an object to `Schema.make`, where each key is a fixed property name, and its value is either a format or a nested object conforming to the same rules:
+Native object components are created by providing an object to `Schema.make`, where each key is a fixed property name, and its value is either a format or a nested object that adheres to the same rules:
 
 ```ts
 const Attributes = Schema.make(world, {
