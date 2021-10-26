@@ -5,9 +5,9 @@ A component is data associated with an entity, differentiated by its **schema**,
 A schema is defined using Harmony's `Schema.make` function:
 
 ```ts
-import { Schema } from "harmony-ecs"
+import { Format, Schema } from "harmony-ecs"
 
-const Health = Schema.make(world, formats.float64)
+const Health = Schema.make(world, Format.float64)
 ```
 
 `Schema.make` returns an integer, the id of the newly created template.
@@ -28,11 +28,11 @@ Native object components are created by providing an object to `Schema.make`, wh
 
 ```ts
 const Attributes = Schema.make(world, {
-  strength: formats.uint8,
-  dexterity: formats.uint8,
+  strength: Format.uint8,
+  dexterity: Format.uint8,
   // ...
   modifiers: {
-    strength: formats.int8,
+    strength: Format.int8,
     // ...
   },
 })
@@ -75,14 +75,14 @@ A binary component is defined using the `Schema.makeBinary` function. This funct
 
 ```ts
 const Attributes = Schema.makeBinary(world, {
-  strength: formats.float64,
+  strength: Format.float64,
 })
 ```
 
 A single-array storage can also be defined binary component, almost identical to the original `Health` example above:
 
 ```ts
-const Health = Schema.makeBinary(world, formats.float64)
+const Health = Schema.makeBinary(world, Format.float64)
 ```
 
 ### Querying Binary Components
