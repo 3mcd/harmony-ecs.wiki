@@ -21,13 +21,13 @@ Entity.make(world, [Health], 100)
 Entity.make(world, [Position, Velocity], [{ x: 0, y: 0 }, { x: 0, y: 0 }])
 ```
 
-To destroy an entity, call `Entity.delete` with an entity pointer:
+To destroy an entity, call `Entity.destroy` with an entity pointer:
 
 ```ts
-Entity.delete(world, entity)
+Entity.destroy(world, entity)
 ```
 
-Conceptually, using `Entity.delete` to destroy an entity is identical to removing of that entity's components. The entity will still technically exist in the world, albeit with no component data.
+Conceptually, using `Entity.destroy` to destroy an entity is identical to removing of that entity's components. The entity will still technically exist in the world, albeit with no component data.
 
 ## Adding and Removing Components
 
